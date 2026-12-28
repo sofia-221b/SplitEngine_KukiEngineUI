@@ -1,5 +1,6 @@
 #pragma once
 
+#include <imgui.h>
 #include <Math/Vector2.h>
 #include <Component/Component.h>
 #include <Utility/Json.h>
@@ -22,7 +23,7 @@ namespace Engine
 		UIRect GetRect(const UIRect& canvas) const
 		{
 			return{ Vector2(canvas.pos.x + canvas.size.x * anchor.x + position.x - size.x * pivot.x,
-							canvas.y + canvas.size.y * anchor.y + position.y - size.y * pivot.y), size };
+							canvas.pos.y + canvas.size.y * anchor.y + position.y - size.y * pivot.y), size };
 		}
 	};
 
@@ -42,9 +43,20 @@ namespace Engine
 		RectTransform rectTransform;
 	};
 
+	inline void to_json(json& j, const RectTransform& r)
+	{
+		j = json
+		{
+			{"anchor", {r.anchor.x, r.anchor.y}},
+			{"pivot", {r.pivot.x, r.pivot.y}},
+			{"position", {r.position.x, r.position.y}},
+			{"size", {r.size.x, r.size.y}},
+		};
+	}
+
 	inline void from_json(const json& j, RectTransform& r)
 	{
-		const auto read = [&j](const char* key) { return Vector2(j.at(0).get<float>(), j.at(key).at(1).get<float>()); };
+		const auto read = [&j](const char* key) { return Vector2(j.at(key).at(0).get<float>(), j.at(key).at(1).get<float>()); };
 		r.anchor = read("anchor");
 		r.pivot = read("pivot");
 		r.position = read("position");
