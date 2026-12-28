@@ -3,10 +3,12 @@
 #include <Component/ComponentRegistry.h>
 #include <GameObject/GameObject.h>
 #include <imgui.h>
+#include <UI/TestButton.h>
 
 namespace Engine
 {
 	REGISTER_COMPONENT_WITH_NAME(Canvas, Canvas);
+	REGISTER_COMPONENT(TestButton);
 
 	void Canvas::Canvas::Draw(const UIRect& area) const
 	{

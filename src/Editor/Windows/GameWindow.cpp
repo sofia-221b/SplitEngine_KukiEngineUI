@@ -12,6 +12,7 @@
 #include "GizmoWindow.h"
 #include <Input/Input.h>
 #include <Modules/RenderModule.h>
+#include <Modules/UIManager.h>
 
 namespace Editor
 {
@@ -48,6 +49,10 @@ namespace Editor
 
                 ImGui::SetCursorPos(ImVec2(start.x + (avail.x - size.x) * 0.5f, start.y + (avail.y - size.y) * 0.5f));
                 ImGui::Image(fbo.Texture(), size, ImVec2(0, 1), ImVec2(1, 0));
+
+                const ImVec2 p = ImGui::GetItemRectMin();
+                const ImVec2 s = ImGui::GetItemRectSize();
+                UIManager::Get().Draw({ Vector2(p.x, p.y), Vector2(s.x, s.y) });
             }
         }
         ImGui::End();
