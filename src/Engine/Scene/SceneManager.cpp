@@ -197,6 +197,7 @@ namespace Engine
 
 		activeScene->InitializePending();
 		playSnapshot = SerializeScene(*activeScene);
+		playScenePath = activeScene->scenePath;
 
 		selectionBeforePlay.clear();
 		for (const auto& go : SelectionManager::Get().GetSelection())
@@ -222,8 +223,7 @@ namespace Engine
 
 		ScriptComponent::ReleaseAllInstances();
 
-		const std::string path = activeScene->scenePath;
-		if (LoadSceneFromJson(playSnapshot, path))
+		if (LoadSceneFromJson(playSnapshot, playScenePath))
 		{
 			activeScene->Init();
 			activeScene->Start();

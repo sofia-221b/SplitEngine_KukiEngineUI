@@ -95,6 +95,7 @@ namespace Engine
 		GameState state = GameState::Edit;
 		StateRequest request = StateRequest::None;
 		json playSnapshot;
+		std::string playScenePath;
 		std::vector<uint64_t> selectionBeforePlay;
 
 		const char* sceneSaveFile = "Assets/NewScene.scene";
